@@ -1,0 +1,11 @@
+Analyzing Pitchy...                                             
+
+warning • Unused import: 'package:flutter_soloud/flutter_soloud.dart' • lib/src/audio_engine/audio_isolate.dart:3:8 • unused_import
+   info • The import of 'package:flutter_riverpod/flutter_riverpod.dart' is unnecessary because all of the used elements are also provided by the import of 'package:riverpod_annotation/riverpod_annotation.dart' • lib/src/audio_engine/audio_service.dart:3:8 • unnecessary_import
+warning • Unused import: 'dart:math' • lib/src/audio_engine/pitch_detector.dart:1:8 • unused_import
+  error • The function 'StateProvider' isn't defined • lib/src/features/metronome/presentation/metronome_page.dart:135:30 • undefined_function
+  error • The function 'StateProvider' isn't defined • lib/src/features/metronome/presentation/metronome_page.dart:136:34 • undefined_function
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/src/features/tuner/presentation/tuner_page.dart:102:23 • deprecated_member_use
+  error • The function 'StateProvider' isn't defined • lib/src/features/tuner/presentation/tuner_page.dart:125:30 • undefined_function
+
+7 issues found. (ran in 0.5s)
