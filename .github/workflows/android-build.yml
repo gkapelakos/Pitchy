@@ -2,7 +2,7 @@ name: Android
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'testing/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -35,7 +35,22 @@ jobs:
           cargo test --locked --release
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: Verify and name the debug APK
+        run: |
+          apk="Pitchy-debug-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$apk"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify "$apk"
+          echo "APK_FILE=$apk" >> "$GITHUB_ENV"
+      - name: Upload installable APK
+        id: apk
+        uses: actions/upload-artifact@v7
         with:
-          name: pitchy-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ env.APK_FILE }}
+          archive: false
+          if-no-files-found: error
+      - name: Add APK download to the build summary
+        env:
+          APK_URL: ${{ steps.apk.outputs.artifact-url }}
+        run: |
+          echo "### [Download $APK_FILE]($APK_URL)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Open this link on your Android phone while signed in to GitHub." >> "$GITHUB_STEP_SUMMARY"
