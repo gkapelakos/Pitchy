@@ -20,6 +20,12 @@ Tap the instrument above the dial to switch modes. Tap a string or chromatic not
 
 Bouzouki presets show the lower string of each course. For octave partners use chromatic mode. Mute the other strings while tuning.
 
+## Test on a phone
+
+Sign in to GitHub on your phone, open [Android builds](https://github.com/gkapelakos/Pitchy/actions/workflows/android-build.yml) and select a successful run. Tap **Download Pitchy-debug-…apk** in the summary, then open the downloaded APK to install it. No extraction is needed.
+
+The workflow builds on pushes to `main` and `testing/**`, pull requests targeting `main` and manual runs. The two numbers in the APK filename identify the run and attempt. Each runner can generate a different debug signing key. If Android reports a signature conflict, uninstalling the previous debug build clears its settings and lets you install the new one.
+
 ## Build
 
 Use JDK 21, Rust 1.94.0 via rustup and the current Android command-line tools. Set ANDROID_HOME or create local.properties with sdk.dir. Install the SDK and Rust targets, then build from the repository root.
