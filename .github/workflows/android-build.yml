@@ -19,9 +19,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
       - name: Install Android 17 and NDK
-        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "ndk;28.2.13676358"
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "ndk;28.2.13676358"
       - name: Set up Rust
         run: |
           rustup toolchain install 1.94.0 --profile minimal --component rustfmt,clippy --target aarch64-linux-android,x86_64-linux-android
