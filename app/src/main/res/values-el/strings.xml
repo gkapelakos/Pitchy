@@ -1,0 +1,35 @@
+<resources>
+    <string-array name="instruments">
+        <item>Χρωματικό</item>
+        <item>Κιθάρα</item>
+        <item>Μπάσο</item>
+        <item>Βιολί</item>
+        <item>Γιουκαλίλι</item>
+        <item>Τρίχορδο μπουζούκι</item>
+        <item>Τετράχορδο μπουζούκι</item>
+    </string-array>
+    <string name="instrument">Κούρδισμα</string>
+    <string name="auto">Αυτόματο</string>
+    <string name="octave">Οκτάβα %1$d</string>
+    <string name="lower_octave">Χαμηλότερη οκτάβα</string>
+    <string name="higher_octave">Υψηλότερη οκτάβα</string>
+    <string name="choose_string">Διάλεξε χορδή</string>
+    <string name="reference">Συχνότητα αναφοράς</string>
+    <string name="reset">Επαναφορά στα 440 Hz</string>
+    <string name="done">Έτοιμο</string>
+    <string name="start">Έναρξη κουρδίσματος</string>
+    <string name="pause">Παύση</string>
+    <string name="resume">Συνέχεια</string>
+    <string name="enable">Ενεργοποίηση μικροφώνου</string>
+    <string name="retry">Δοκιμή ξανά</string>
+    <string name="ready">Το μικρόφωνο ανιχνεύει τις νότες</string>
+    <string name="denied">Χρειάζεται πρόσβαση στο μικρόφωνο</string>
+    <string name="failed">Το μικρόφωνο δεν είναι διαθέσιμο</string>
+    <string name="paused">Σε παύση</string>
+    <string name="listening">Παίξε μια νότα</string>
+    <string name="flat">Ανέβασε τον τόνο</string>
+    <string name="sharp">Χαμήλωσε τον τόνο</string>
+    <string name="in_tune">Κουρδισμένο</string>
+    <string name="all_notes">Και οι 12 νότες</string>
+    <string name="target">Στόχος · %1$.1f Hz</string>
+</resources>

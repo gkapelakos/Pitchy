@@ -1,0 +1,35 @@
+<resources>
+    <string-array name="instruments">
+        <item>Chromatic</item>
+        <item>Guitar</item>
+        <item>Bass</item>
+        <item>Violin</item>
+        <item>Ukulele</item>
+        <item>Bouzouki · 3 courses</item>
+        <item>Bouzouki · 4 courses</item>
+    </string-array>
+    <string name="instrument">Tuning</string>
+    <string name="auto">Auto</string>
+    <string name="octave">Octave %1$d</string>
+    <string name="lower_octave">Lower octave</string>
+    <string name="higher_octave">Higher octave</string>
+    <string name="choose_string">Select a string</string>
+    <string name="reference">Reference pitch</string>
+    <string name="reset">Reset to 440 Hz</string>
+    <string name="done">Done</string>
+    <string name="start">Start tuning</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="enable">Enable microphone</string>
+    <string name="retry">Try again</string>
+    <string name="ready">Uses your microphone to detect notes</string>
+    <string name="denied">Allow microphone access to tune</string>
+    <string name="failed">Microphone unavailable</string>
+    <string name="paused">Paused</string>
+    <string name="listening">Play a note</string>
+    <string name="flat">Tune up</string>
+    <string name="sharp">Tune down</string>
+    <string name="in_tune">In tune</string>
+    <string name="all_notes">All 12 notes</string>
+    <string name="target">Target · %1$.1f Hz</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Pitchy" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/launch</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <color name="launch">#F5F9F4</color>
+    <color name="mint">#B1F5D6</color>
+</resources>
