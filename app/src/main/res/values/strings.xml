@@ -32,4 +32,14 @@
     <string name="in_tune">In tune</string>
     <string name="all_notes">All 12 notes</string>
     <string name="target">Target · %1$.1f Hz</string>
+    <string-array name="guitar_tunings">
+        <item>Standard</item>
+        <item>Drop D</item>
+        <item>Half step down</item>
+        <item>Whole step down</item>
+        <item>Drop C</item>
+        <item>DADGAD</item>
+        <item>Open D</item>
+        <item>Open G</item>
+    </string-array>
 </resources>

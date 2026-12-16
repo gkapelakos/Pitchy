@@ -32,4 +32,14 @@
     <string name="in_tune">Κουρδισμένο</string>
     <string name="all_notes">Και οι 12 νότες</string>
     <string name="target">Στόχος · %1$.1f Hz</string>
+    <string-array name="guitar_tunings">
+        <item>Κλασικό</item>
+        <item>Drop D</item>
+        <item>Ένα ημιτόνιο κάτω</item>
+        <item>Έναν τόνο κάτω</item>
+        <item>Drop C</item>
+        <item>DADGAD</item>
+        <item>Open D</item>
+        <item>Open G</item>
+    </string-array>
 </resources>

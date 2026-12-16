@@ -79,6 +79,8 @@ def hostBuild = tasks.register('compileRustHost', Exec) {
 }
 tasks.withType(Test).configureEach {
     dependsOn hostBuild
+    // JNI libraries cannot be shared by the host and Robolectric class loaders.
+    forkEvery = 1
     inputs.file(new File(desktopLibrary, System.mapLibraryName("pitchy")))
     systemProperty 'java.library.path', desktopLibrary.absolutePath
 }

@@ -49,6 +49,23 @@ class ScreenTest {
         compose.runOnIdle { check(tuning.lock == -1) }
     }
 
+    @Test fun chooseDropD() {
+        var tuning by mutableStateOf(Tuning(lock = 40))
+        compose.setContent {
+            PitchyTheme(dark = false, dynamic = false) {
+                TunerScreen(tuning, Tuner.strings(tuning.preset).toList(), null,
+                    Input.READY, { tuning = it }, {})
+            }
+        }
+        compose.onNodeWithText("Chromatic").performClick()
+        compose.onNodeWithText("Guitar").performClick()
+        compose.onNodeWithText("Drop D").performClick()
+        compose.runOnIdle { check(tuning == Tuning(preset = 7)) }
+        compose.onNodeWithText("Guitar · Drop D").assertExists()
+        compose.onNodeWithText("D2").performClick()
+        compose.runOnIdle { check(tuning.lock == 38) }
+    }
+
     @Test fun stringLockAndPause() {
         var tuning by mutableStateOf(Tuning(preset = 1))
         var paused by mutableStateOf(false)
