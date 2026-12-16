@@ -54,3 +54,22 @@ jobs:
         run: |
           echo "### [Download $APK_FILE]($APK_URL)" >> "$GITHUB_STEP_SUMMARY"
           echo "Open this link on your Android phone while signed in to GitHub." >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/testing/release-1.1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+      - name: Publish Pitchy 1.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp Pitchy-debug-*.apk Pitchy-1.1.apk
+          gh release create v1.1 Pitchy-1.1.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Pitchy 1.1" --notes "Smoother needle movement. Seven new guitar tunings, including Drop D."
