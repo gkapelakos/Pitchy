@@ -2,7 +2,7 @@ package com.antigravity.pitchy
 
 import android.os.Build
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
@@ -57,7 +57,11 @@ internal fun Dial(tuning: Tuning, reading: Reading?, status: Input, goal: Float?
     val ink = MaterialTheme.colorScheme.onPrimaryContainer
     val cents = reading?.cents ?: 0f
     val aligned = reading != null && abs(cents) <= 5f
-    val position by animateFloatAsState(cents.coerceIn(-50f, 50f), tween(95), label = "cents")
+    val position by animateFloatAsState(
+        cents.coerceIn(-50f, 50f),
+        spring(dampingRatio = 1f, stiffness = 1800f, visibilityThreshold = .1f),
+        label = "cents"
+    )
     val message = when (status) {
         Input.READY -> R.string.ready
         Input.DENIED -> R.string.denied

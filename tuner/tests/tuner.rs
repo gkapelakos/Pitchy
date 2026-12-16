@@ -86,3 +86,12 @@ fn invalid_inputs() {
     assert!(tune(440.0, 440, 100, -1).is_none());
     assert!(tune(440.0, 0, 0, -1).is_none());
 }
+
+#[test]
+fn drop_d_tracks_both_d_strings_and_rejects_old_low_e_lock() {
+    assert_eq!(PRESETS[7], &[38, 45, 50, 55, 59, 64]);
+    for target in [38, 50] {
+        assert_eq!(tune(note(target), 440, 7, -1).unwrap().target, target);
+    }
+    assert!(tune(note(40), 440, 7, 40).is_none());
+}

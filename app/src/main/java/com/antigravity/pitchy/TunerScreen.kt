@@ -1,5 +1,8 @@
 package com.antigravity.pitchy
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -20,6 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
+// Stable indices into the native PRESETS table, in guitar_tunings order.
+private val guitarPresets = listOf(1, 7, 8, 9, 10, 11, 12, 13)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TunerScreen(
@@ -30,6 +36,11 @@ internal fun TunerScreen(
     var showReference by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     val instruments = stringArrayResource(R.array.instruments)
+    val guitarNames = stringArrayResource(R.array.guitar_tunings)
+    val guitarIndex = guitarPresets.indexOf(tuning.preset)
+    val guitar = guitarPresets.first()
+    val presetTitle = if (guitarIndex > 0) "${instruments[guitar]} · ${guitarNames[guitarIndex]}"
+        else instruments[tuning.preset]
     Surface(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
             val space = ((maxHeight - 680.dp) / 6).coerceIn(0.dp, 32.dp)
@@ -57,7 +68,7 @@ internal fun TunerScreen(
                             color = colors.surface.copy(alpha = .62f), contentColor = colors.onPrimaryContainer) {
                             Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically) {
-                                Text(instruments[tuning.preset], style = MaterialTheme.typography.titleMedium,
+                                Text(presetTitle, style = MaterialTheme.typography.titleMedium,
                                     modifier = Modifier.weight(1f, fill = false))
                                 Spacer(Modifier.width(10.dp))
                                 val ink = LocalContentColor.current
@@ -108,23 +119,35 @@ internal fun TunerScreen(
     }
 
     if (showPresets) {
+        var expanded by remember { mutableStateOf(false) }
+        val select: (Int) -> Unit = { preset ->
+            onChange(tuning.copy(preset = preset, lock = -1))
+            showPresets = false
+        }
         ModalBottomSheet(onDismissRequest = { showPresets = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
                 Text(stringResource(R.string.instrument), Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
                     style = MaterialTheme.typography.headlineSmall)
                 instruments.forEachIndexed { index, title ->
-                    val notes = remember(index) { Tuner.strings(index) }
-                    ListItem(
-                        headlineContent = { Text(title) },
-                        supportingContent = { Text(if (index == 0) stringResource(R.string.all_notes)
-                            else notes.joinToString("   ") { label(it) }) },
-                        trailingContent = { RadioButton(selected = tuning.preset == index, onClick = null) },
-                        modifier = Modifier.clickable {
-                            onChange(tuning.copy(preset = index, lock = -1))
-                            showPresets = false
-                        }.padding(horizontal = 8.dp)
-                    )
+                    if (index == guitar) {
+                        ListItem(
+                            headlineContent = { Text(title) },
+                            supportingContent = { if (!expanded && guitarIndex >= 0) Text(guitarNames[guitarIndex]) },
+                            trailingContent = { Text(if (expanded) "−" else "+", fontSize = 22.sp) },
+                            modifier = Modifier.clickable { expanded = !expanded }
+                                .semantics { selected = guitarIndex >= 0 }.padding(horizontal = 8.dp)
+                        )
+                        AnimatedVisibility(visible = expanded) {
+                            Column(Modifier.padding(start = 20.dp)) {
+                                guitarPresets.forEachIndexed { i, preset ->
+                                    PresetRow(guitarNames[i], preset, tuning.preset, select)
+                                }
+                            }
+                        }
+                    } else {
+                        PresetRow(title, index, tuning.preset, select)
+                    }
                 }
             }
         }
@@ -149,6 +172,17 @@ internal fun TunerScreen(
             }
         )
     }
+}
+
+@Composable
+private fun PresetRow(title: String, preset: Int, current: Int, select: (Int) -> Unit) {
+    val notes = remember(preset) { Tuner.strings(preset).joinToString("   ") { label(it) } }
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(if (preset == 0) stringResource(R.string.all_notes) else notes) },
+        trailingContent = { RadioButton(selected = current == preset, onClick = null) },
+        modifier = Modifier.clickable { select(preset) }.padding(horizontal = 8.dp)
+    )
 }
 
 @Composable
@@ -189,10 +223,12 @@ private fun Targets(tuning: Tuning, strings: List<Int>, reading: Reading?, chang
                     row.forEach { note ->
                         val locked = tuning.lock == note
                         val detected = auto && note == reading?.target
+                        val corner by animateDpAsState(if (locked) 26.dp else 15.dp,
+                            tween(150), label = "string corner")
                         Surface(onClick = { change(tuning.copy(lock = if (locked) -1 else note)) },
                             modifier = Modifier.weight(1f).heightIn(min = 52.dp)
                                 .semantics { selected = locked },
-                            shape = RoundedCornerShape(if (locked) 26.dp else 15.dp),
+                            shape = RoundedCornerShape(corner),
                             color = when {
                                 locked -> colors.primary
                                 detected -> colors.primaryContainer

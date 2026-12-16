@@ -13,6 +13,14 @@ pub const PRESETS: &[&[i32]] = &[
     &[67, 60, 64, 69],         // Re-entrant ukulele
     &[50, 57, 62],             // Trichordo, lower note of each course
     &[48, 53, 57, 62],         // Tetrachordo
+    // Append only: Android persists preset indices.
+    &[38, 45, 50, 55, 59, 64], // Drop D
+    &[39, 44, 49, 54, 58, 63], // Half step down
+    &[38, 43, 48, 53, 57, 62], // Whole step down
+    &[36, 43, 48, 53, 57, 62], // Drop C
+    &[38, 45, 50, 55, 57, 62], // DADGAD
+    &[38, 45, 50, 54, 57, 62], // Open D
+    &[38, 43, 50, 55, 59, 62], // Open G
 ];
 
 #[derive(Debug)]
